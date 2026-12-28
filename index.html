@@ -91,6 +91,49 @@
   }
   #resetBtn:hover { background: #8a3a3a; }
   #seedinfo { margin-top: 10px; font-size: 12px; color: #7d8da3; }
+  #mobileControls { display: none; }
+  @media (pointer: coarse) {
+    #mobileControls {
+      display: block; position: fixed; inset: 0; z-index: 8;
+      pointer-events: none; color: white; touch-action: none;
+    }
+    #movePad {
+      position: absolute; left: 18px; bottom: 88px;
+      width: 144px; height: 144px; pointer-events: auto;
+    }
+    .mBtn {
+      position: absolute; width: 48px; height: 48px;
+      border: 1px solid #ffffff88; border-radius: 12px;
+      background: #111a; color: white; font-size: 22px;
+      display: grid; place-items: center; touch-action: none;
+      user-select: none;
+    }
+    #mForward { left: 48px; top: 0; }
+    #mBack { left: 48px; bottom: 0; }
+    #mLeft { left: 0; top: 48px; }
+    #mRight { right: 0; top: 48px; }
+    #lookArea {
+      position: absolute; right: 0; top: 0; width: 58%; height: 72%;
+      pointer-events: auto; touch-action: none;
+    }
+    #actionButtons {
+      position: absolute; right: 14px; bottom: 88px;
+      display: flex; flex-direction: column; gap: 8px;
+      pointer-events: auto;
+    }
+    #actionButtons .mBtn { position: static; width: 58px; height: 50px; font-size: 13px; }
+    #hotbar { bottom: 8px; gap: 2px; max-width: 98vw; }
+    .slot { width: 34px; height: 38px; border-width: 1px; }
+    .slot canvas { width: 30px; height: 30px; }
+    #crosshair { width: 14px; height: 14px; }
+    #crosshair::before { left: 6px; height: 14px; }
+    #crosshair::after { top: 6px; width: 14px; }
+    #invpanel { max-width: 94vw; max-height: 85vh; overflow: auto; padding: 12px; }
+    #invgrid { grid-template-columns: repeat(6, 42px); gap: 4px; }
+    .islot { width: 42px; height: 42px; }
+    #controls { font-size: 12px; line-height: 1.5; }
+    #panel h1 { font-size: 34px; }
+  }
 </style>
 </head>
 <body>
