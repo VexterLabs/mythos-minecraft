@@ -1893,7 +1893,14 @@ for (const id of INVENTORY) {
   slot.addEventListener('click', () => assignBlock(id));
   invGrid.appendChild(slot);
 }
-function tryLock() { try { canvas.requestPointerLock(); } catch (e) {} }
+function tryLock() {
+  if (isTouchDevice) {
+    locked = true;
+    overlay.style.display = 'none';
+    return;
+  }
+  try { canvas.requestPointerLock(); } catch (e) {}
+}
 function openInv() {
   if (!worldReady) return;
   invOpen = true;
